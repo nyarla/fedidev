@@ -8,9 +8,15 @@
 
     flake-compat.url = "github:NixOS/flake-compat";
     flake-compat.flake = false;
+
+    self.submodules = true;
   };
   outputs =
-    { nixpkgs, flake-utils, ... }:
+    {
+      nixpkgs,
+      flake-utils,
+      ...
+    }:
     flake-utils.lib.eachDefaultSystem (system: rec {
       legacyPackages = import nixpkgs {
         inherit system;

@@ -2,6 +2,16 @@
   project.name = "fedi";
   host.uid = 1000;
 
+  networks."nginx" = {
+    ipam.config = [
+      {
+        subnet = "10.64.0.0/24";
+        ip_range = "10.64.0.0/24";
+        gateway = "10.64.0.254";
+      }
+    ];
+  };
+
   services =
     let
       common =
@@ -9,6 +19,9 @@
         {
           service = {
             useHostStore = true;
+            networks = [
+              "nginx"
+            ];
           };
 
           nixos = {
@@ -32,6 +45,16 @@
         lib.mkMerge [
           (common inputs)
           ((import ./config/app/nginx) inputs)
+          {
+            service.depends_on = [ "gotosocial" ];
+          }
+        ];
+
+      gotosocial =
+        { pkgs, lib, ... }@inputs:
+        lib.mkMerge [
+          (common inputs)
+          ((import ./config/app/gotosocial) inputs)
         ];
     };
 }

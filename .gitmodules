@@ -1,0 +1,4 @@
+[submodule "src/gotosocial"]
+	path = src/gotosocial
+	url = git@github.com:nyarla/gotosocial-kalaclista.git
+	branch = kalaclista-v0.21.2
