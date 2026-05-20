@@ -9,9 +9,6 @@
         {
           service = {
             useHostStore = true;
-            ports = [
-              "21515:8080"
-            ];
           };
 
           nixos = {
