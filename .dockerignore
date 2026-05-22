@@ -1,0 +1,7 @@
+*.lock
+*.nix
+.git
+.gitignore
+.gitmodules
+Makefile
+data
