@@ -30,6 +30,9 @@
         packages = with legacyPackages; [
           arion
 
+          go
+          gofumpt
+
           git
           nodejs
         ];
