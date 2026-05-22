@@ -46,7 +46,10 @@
           (common inputs)
           ((import ./config/app/nginx) inputs)
           {
-            service.depends_on = [ "gotosocial" ];
+            service.depends_on = [
+              "gotosocial"
+              "mastodon"
+            ];
           }
         ];
 
@@ -55,6 +58,13 @@
         lib.mkMerge [
           (common inputs)
           ((import ./config/app/gotosocial) inputs)
+        ];
+
+      mastodon =
+        { lib, ... }@inputs:
+        lib.mkMerge [
+          (common inputs)
+          ((import ./config/app/mastodon) inputs)
         ];
     };
 }
