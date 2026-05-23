@@ -45,12 +45,6 @@
         lib.mkMerge [
           (common inputs)
           ((import ./config/app/nginx) inputs)
-          {
-            service.depends_on = [
-              "gotosocial"
-              "mastodon"
-            ];
-          }
         ];
 
       gotosocial =

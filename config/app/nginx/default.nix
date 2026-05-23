@@ -7,6 +7,12 @@ _: {
 
   nixos.configuration = {
     services.nginx.enable = true;
+    services.nginx.resolver = {
+      addresses = [ "10.64.0.254" ];
+      ipv4 = true;
+      ipv6 = false;
+    };
+
     services.nginx.virtualHosts."_" = {
       listen = [
         {
@@ -31,9 +37,12 @@ _: {
       ];
 
       locations."/" = {
-        proxyPass = "http://gotosocial:8080";
         proxyWebsockets = true;
         extraConfig = ''
+          set $upstream "http://gotosocial:8080";
+
+          proxy_pass $upstream;
+
           set_real_ip_from 10.64.0.0/24;
 
           proxy_set_header Host $host;
@@ -54,9 +63,12 @@ _: {
       ];
 
       locations."/" = {
-        proxyPass = "http://mastodon:8080";
         proxyWebsockets = true;
         extraConfig = ''
+          set $upstream "http://mastodon:8080";
+
+          proxy_pass $upstream;
+
           set_real_ip_from 10.64.0.0/24;
 
           proxy_set_header Host $host;
