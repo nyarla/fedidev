@@ -62,7 +62,8 @@ let
       advanced-sender-multiplier = 2;
 
       # kalaclista
-      kalaclista-turnoff-authorized-fetch = true;
+      kalaclista-accept-unauthorized-fetch = true;
+      kalaclista-filter-statuses-by-datetime = [ "nyarla:24" ];
     }
   );
 in
